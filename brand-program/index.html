@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand Program — Cameron</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #F2EFE9;
+      --bg-alt:  #E9E4D6;
+      --ink:     #0E0E0D;
+      --ink-soft:#2A2A28;
+      --muted:   #7A766E;
+      --rule:    #CFC8B7;
+      --accent:  #C44A2D;
+      --label:   140px;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      padding: 0 32px;
+      height: 44px;
+    }
+    .topbar-left, .topbar-center, .topbar-right {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .topbar-center { text-align: center; }
+    .topbar-right  { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+
+    .live-dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* ── MAIN ── */
+    main { padding-top: 44px; }
+
+    /* ── SECTION ── */
+    section { border-bottom: 1px solid var(--rule); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 80px 32px 72px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-greeting {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 40px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: var(--label) 1fr;
+      gap: 0 48px;
+      align-items: start;
+    }
+    .hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 14px;
+    }
+    .hero-headline {
+      font-size: clamp(52px, 7vw, 96px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .hero-meta {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: var(--label) 1fr;
+      gap: 0 48px;
+    }
+    .hero-meta-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      gap: 0 48px;
+      justify-content: start;
+    }
+    .meta-item { }
+    .meta-item-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .meta-item-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── INTRO ── */
+    .intro {
+      padding: 64px 32px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: var(--label) 1fr;
+      gap: 0 48px;
+    }
+    .intro-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+    .intro-text p {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 600px;
+    }
+    .intro-text p + p { margin-top: 20px; }
+
+    /* ── PROGRAM TABLE ── */
+    .program {
+      padding: 64px 32px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .program-headline {
+      display: grid;
+      grid-template-columns: var(--label) 1fr;
+      gap: 0 48px;
+      margin-bottom: 48px;
+    }
+    .program-headline h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+
+    .step-table { width: 100%; border-collapse: collapse; }
+    .step-table thead tr {
+      border-bottom: 1px solid var(--ink);
+    }
+    .step-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 400;
+      text-align: left;
+      padding: 0 0 12px;
+    }
+    .step-table thead th:first-child { width: 52px; }
+    .step-table tbody tr {
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .step-table tbody tr:hover { background: var(--bg-alt); }
+    .step-table tbody td {
+      padding: 18px 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      vertical-align: top;
+    }
+    .step-table tbody td:first-child {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-right: 24px;
+    }
+    .step-table .step-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-right: 32px;
+    }
+    .step-table .step-weeks { padding-right: 32px; }
+    .step-table .step-output { padding-right: 32px; }
+    .step-table .step-lead {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── DETAIL STEPS ── */
+    .detail {
+      padding: 64px 32px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .detail-headline {
+      display: grid;
+      grid-template-columns: var(--label) 1fr;
+      gap: 0 48px;
+      margin-bottom: 64px;
+    }
+    .detail-headline h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+
+    .step-block { margin-bottom: 64px; }
+    .step-block:last-child { margin-bottom: 0; }
+
+    .step-block-header {
+      display: grid;
+      grid-template-columns: var(--label) 1fr;
+      gap: 0 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 32px;
+    }
+    .step-block-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+    .step-block-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .step-block-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .step-block-body {
+      display: grid;
+      grid-template-columns: var(--label) 1fr;
+      gap: 0 48px;
+    }
+    .step-block-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .substep-list { list-style: none; }
+    .substep-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 0 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .substep-list li:last-child { border-bottom: none; }
+    .substep-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .substep-content { }
+    .substep-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .substep-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── CADENCE ── */
+    .cadence {
+      padding: 64px 32px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .cadence-headline {
+      display: grid;
+      grid-template-columns: var(--label) 1fr;
+      gap: 0 48px;
+      margin-bottom: 48px;
+    }
+    .cadence-headline h2 {
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+    .cadence-sub {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      max-width: 480px;
+      margin-top: 16px;
+    }
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .week-cell {
+      background: var(--bg);
+      padding: 20px 16px;
+    }
+    .week-cell-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .week-cell-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ── BEGIN ── */
+    .begin {
+      padding: 80px 32px 96px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .begin-cta {
+      font-size: clamp(72px, 12vw, 168px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: var(--ink);
+      margin-bottom: 48px;
+    }
+    .begin-body {
+      display: grid;
+      grid-template-columns: var(--label) 1fr;
+      gap: 0 48px;
+      align-items: start;
+    }
+    .begin-note {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 400px;
+      margin-bottom: 28px;
+    }
+    .begin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      padding: 14px 24px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .begin-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 24px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+    }
+    .footer-left, .footer-center, .footer-right {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-center { text-align: center; }
+    .footer-right  { text-align: right; }
+    .footer-right a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-right a:hover { color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      :root { --label: 80px; }
+      .topbar { padding: 0 16px; }
+      .hero { padding: 48px 16px 56px; }
+      .section-label { padding: 16px; }
+      .intro, .program, .detail, .cadence, .begin { padding: 48px 16px; }
+      .hero-meta-grid { grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+      .week-strip { grid-template-columns: repeat(3, 1fr); }
+      footer { grid-template-columns: 1fr; gap: 8px; text-align: center; }
+      .footer-center, .footer-right { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <span class="topbar-left">Studio Parkside®</span>
+    <span class="topbar-center">Brand Program / 2026</span>
+    <span class="topbar-right">
+      <span class="live-dot"></span>
+      For Cameron
+    </span>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section>
+      <div class="hero">
+        <p class="hero-greeting">👋 Hi Cameron. Welcome to the program.</p>
+        <div class="hero-grid">
+          <span class="hero-label">001 / Intro</span>
+          <h1 class="hero-headline">Cameron,&nbsp; let's build&nbsp; your brand.</h1>
+        </div>
+        <div class="hero-meta">
+          <span class="hero-meta-label">Details</span>
+          <div class="hero-meta-grid">
+            <div class="meta-item">
+              <div class="meta-item-label">Steps</div>
+              <div class="meta-item-value">04</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item-label">Duration</div>
+              <div class="meta-item-value">4–6 weeks</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item-label">Cadence</div>
+              <div class="meta-item-value">Weekly</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item-label">Designer</div>
+              <div class="meta-item-value">MB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section>
+      <div class="section-label">001 / Intro</div>
+      <div class="intro">
+        <div class="intro-grid">
+          <span class="intro-label">Overview</span>
+          <div class="intro-text">
+            <p>You'll know why your logo looks the way it does. We start with what makes your coaching distinct, then follow that thread until it lands on a mark that earns its place. Strategy first, design second.</p>
+            <p>You do most of the thinking in the first two steps. We collaborate on the third. I design the fourth. The whole thing can move at your pace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section>
+      <div class="section-label">002 / Program</div>
+      <div class="program">
+        <div class="program-headline">
+          <span></span>
+          <h2>Four steps,&nbsp; in order.</h2>
+        </div>
+        <table class="step-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Step</th>
+              <th>Weeks</th>
+              <th>Output</th>
+              <th>Lead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="document.getElementById('step-01').scrollIntoView({behavior:'smooth'})">
+              <td>01</td>
+              <td class="step-name">Opportunity</td>
+              <td class="step-weeks">Weeks 1—2</td>
+              <td class="step-output">Opportunity statement</td>
+              <td class="step-lead">You</td>
+            </tr>
+            <tr onclick="document.getElementById('step-02').scrollIntoView({behavior:'smooth'})">
+              <td>02</td>
+              <td class="step-name">Foundation</td>
+              <td class="step-weeks">Week 3</td>
+              <td class="step-output">Nine-element matrix</td>
+              <td class="step-lead">You</td>
+            </tr>
+            <tr onclick="document.getElementById('step-03').scrollIntoView({behavior:'smooth'})">
+              <td>03</td>
+              <td class="step-name">Character</td>
+              <td class="step-weeks">Week 4</td>
+              <td class="step-output">Voice + mood boards</td>
+              <td class="step-lead">Us</td>
+            </tr>
+            <tr onclick="document.getElementById('step-04').scrollIntoView({behavior:'smooth'})">
+              <td>04</td>
+              <td class="step-name">Visual Identity</td>
+              <td class="step-weeks">Weeks 5—6</td>
+              <td class="step-output">Logo + identity system</td>
+              <td class="step-lead">Me</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DETAIL -->
+    <section>
+      <div class="section-label">003 / Detail</div>
+      <div class="detail">
+        <div class="detail-headline">
+          <span></span>
+          <h2>What happens&nbsp; at each step.</h2>
+        </div>
+
+        <!-- Step 01 -->
+        <div class="step-block" id="step-01">
+          <div class="step-block-header">
+            <div class="step-block-num">№ 01 / Weeks 1—2</div>
+            <div>
+              <div class="step-block-title">Opportunity</div>
+              <div class="step-block-sub">Brand Survey · Brand Deck · 4Cs · Opportunity Statement · From → To</div>
+            </div>
+          </div>
+          <div class="step-block-body">
+            <span></span>
+            <div>
+              <p class="step-block-desc">We find your distinct spot in the market. You research four lenses, plot competitors on a map, and write one sentence that says who you are and why you matter. By the end you'll have an opportunity statement the rest of the framework builds on.</p>
+              <ul class="substep-list">
+                <li>
+                  <span class="substep-num">01.1</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Brand Survey</div>
+                    <div class="substep-desc">A short questionnaire about your business. 15—30 minutes.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">01.2</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Brand Deck</div>
+                    <div class="substep-desc">A card-sorting game. Rank cards by what feels most true.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">01.3</span>
+                  <div class="substep-content">
+                    <div class="substep-name">The 4Cs</div>
+                    <div class="substep-desc">Company, Consumers, Category, Culture. Four lenses, three to five bullets each.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">01.4</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Area of Opportunity</div>
+                    <div class="substep-desc">The opportunity statement, in your own words.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">01.5</span>
+                  <div class="substep-content">
+                    <div class="substep-name">From → To</div>
+                    <div class="substep-desc">Four rows, one per C. The journey your brand is making.</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="step-block" id="step-02">
+          <div class="step-block-header">
+            <div class="step-block-num">№ 02 / Week 3</div>
+            <div>
+              <div class="step-block-title">Foundation</div>
+              <div class="step-block-sub">Position · Story · Platform</div>
+            </div>
+          </div>
+          <div class="step-block-body">
+            <span></span>
+            <div>
+              <p class="step-block-desc">We turn the opportunity into a working framework. Nine elements in three modules. By the end of the step, your brand lives on one page.</p>
+              <ul class="substep-list">
+                <li>
+                  <span class="substep-num">02.1</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Position</div>
+                    <div class="substep-desc">Idea / Audience / Archetype</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">02.2</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Story</div>
+                    <div class="substep-desc">Vision / Promise / Belief</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">02.3</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Platform</div>
+                    <div class="substep-desc">Values / Actions / Personality</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="step-block" id="step-03">
+          <div class="step-block-header">
+            <div class="step-block-num">№ 03 / Week 4</div>
+            <div>
+              <div class="step-block-title">Character</div>
+              <div class="step-block-sub">Verbal · Visual</div>
+            </div>
+          </div>
+          <div class="step-block-body">
+            <span></span>
+            <div>
+              <p class="step-block-desc">We translate the strategy into a feeling. You write the words your brand uses (and avoids) and collect images that show how it looks before we draw a single line.</p>
+              <ul class="substep-list">
+                <li>
+                  <span class="substep-num">03.1</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Verbal</div>
+                    <div class="substep-desc">Tagline / Messaging / Voice</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">03.2</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Visual</div>
+                    <div class="substep-desc">Mood boards / References</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="step-block" id="step-04">
+          <div class="step-block-header">
+            <div class="step-block-num">№ 04 / Weeks 5—6</div>
+            <div>
+              <div class="step-block-title">Visual Identity</div>
+              <div class="step-block-sub">Logos · Color · Typography · Image · Graphics · Layout</div>
+            </div>
+          </div>
+          <div class="step-block-body">
+            <span></span>
+            <div>
+              <p class="step-block-desc">My turn. I design from your Foundation and Character. You react, we narrow, I refine. You walk away with a logo system, a palette, typography, and the rules for how it all comes together.</p>
+              <ul class="substep-list">
+                <li>
+                  <span class="substep-num">04.1</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Logos</div>
+                    <div class="substep-desc">Word mark, brand mark, variations sized for every use.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">04.2</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Color</div>
+                    <div class="substep-desc">Primary and supporting palette. Hex, RGB, CMYK, Pantone.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">04.3</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Typography</div>
+                    <div class="substep-desc">Headline face, body face, and a specialty face if it earns its place.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">04.4</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Image Treatments</div>
+                    <div class="substep-desc">Subject matter, color grade, composition rules.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">04.5</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Graphics &amp; Iconography</div>
+                    <div class="substep-desc">Illustration, icons, patterns, devices that extend the identity.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="substep-num">04.6</span>
+                  <div class="substep-content">
+                    <div class="substep-name">Layout &amp; Art Direction</div>
+                    <div class="substep-desc">How the elements behave across a website, a card, an ad, packaging.</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CADENCE -->
+    <section>
+      <div class="section-label">004 / Cadence</div>
+      <div class="cadence">
+        <div class="cadence-headline">
+          <span></span>
+          <div>
+            <h2>Pace yourself.&nbsp; The work compounds.</h2>
+            <p class="cadence-sub">Each step takes a week to ten days. We talk at the end of each one. You can go faster if you want to focus, or stretch the timeline if life intervenes.</p>
+          </div>
+        </div>
+        <div class="week-strip">
+          <div class="week-cell">
+            <div class="week-cell-label">W 01</div>
+            <div class="week-cell-name">Opportunity</div>
+          </div>
+          <div class="week-cell">
+            <div class="week-cell-label">W 02</div>
+            <div class="week-cell-name">Opportunity</div>
+          </div>
+          <div class="week-cell">
+            <div class="week-cell-label">W 03</div>
+            <div class="week-cell-name">Foundation</div>
+          </div>
+          <div class="week-cell">
+            <div class="week-cell-label">W 04</div>
+            <div class="week-cell-name">Character</div>
+          </div>
+          <div class="week-cell">
+            <div class="week-cell-label">W 05</div>
+            <div class="week-cell-name">Identity</div>
+          </div>
+          <div class="week-cell">
+            <div class="week-cell-label">W 06</div>
+            <div class="week-cell-name">Identity</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEGIN -->
+    <section>
+      <div class="section-label">005 / Begin</div>
+      <div class="begin">
+        <div class="begin-cta">Begin.</div>
+        <div class="begin-body">
+          <span></span>
+          <div>
+            <p class="begin-note">Start with the Brand Survey and the Brand Deck. Spend an hour. Don't overthink it. Send me what you have.</p>
+            <a class="begin-btn" href="https://docs.google.com/document/d/1s8jZ25B2qjefye72b-DaxFGsJhh5nSWXsQR7rGooA9c/edit?usp=sharing" target="_blank" rel="noopener">
+              Open your workbook →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="footer-left">Studio Parkside® / Boulder, CO</span>
+    <span class="footer-center">Made for Cameron</span>
+    <span class="footer-right"><a href="mailto:michael@studioparkside.co">michael@studioparkside.co</a></span>
+  </footer>
+
+</body>
+</html>
